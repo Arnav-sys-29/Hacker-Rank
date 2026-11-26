@@ -47,25 +47,22 @@ C++
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms  
-**Memory:** 7.6 MB  
-**Submitted:** 2026-11-26T19:21:08.917Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 7.8 MB (beats 37.87%)  
+**Submitted:** 2026-11-26T19:27:46.078Z  
 
 ```cpp
 class Solution {
 public:
     bool canAliceWin(int n) {
         int i;
-        if(n<10)
-        return false;
-        for(i=10;n<i;i--)
+        bool aliciya=true;
+        for(i=10;n>=i;i--)
         {
             n-=i;
+            aliciya=!aliciya;
         }
-        if((10-i)%2!=0){
-            return false;
-        }
-        return true;
+        return !aliciya;
     }
 };
 ```
