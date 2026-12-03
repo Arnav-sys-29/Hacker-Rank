@@ -1,6 +1,6 @@
 
 
-// Complete the printLinkedList function below.
+// Complete the insertNodeAtTail function below.
 
 /*
  * For your reference:
@@ -11,17 +11,21 @@
  * };
  *
  */
-void printLinkedList(SinglyLinkedListNode* head) {
-
- SinglyLinkedListNode *temp=head;
+SinglyLinkedListNode* insertNodeAtTail(SinglyLinkedListNode* head, int data) {
+SinglyLinkedListNode *newNode=(SinglyLinkedListNode*)malloc(sizeof(SinglyLinkedListNode));
+newNode->data=data;
+newNode->next=NULL;
+SinglyLinkedListNode *temp=head;
 if(head==NULL)
 {
-    return;
+    head=newNode;
+    return head;
 }
-while(temp!=NULL)
+while(temp->next!=NULL)
 {
-    cout<<temp->data<<endl;
     temp=temp->next;
 }
+temp->next=newNode;
+return head;
 }
 
