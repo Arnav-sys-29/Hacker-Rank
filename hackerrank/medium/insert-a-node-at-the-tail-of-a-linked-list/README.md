@@ -1,4 +1,4 @@
-# Print the Elements of a Linked List
+# Insert a Node at the Tail of a Linked List
 
 ![Difficulty](https://img.shields.io/badge/Difficulty-Medium-yellow)
 
@@ -39,12 +39,12 @@ The next $n$ lines contain an integer each, the value that needs to be inserted 
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-03T21:09:55.848Z  
+**Submitted:** 2026-12-03T21:15:19.294Z  
 
 ```cpp
 
 
-// Complete the printLinkedList function below.
+// Complete the insertNodeAtTail function below.
 
 /*
  * For your reference:
@@ -55,18 +55,22 @@ The next $n$ lines contain an integer each, the value that needs to be inserted 
  * };
  *
  */
-void printLinkedList(SinglyLinkedListNode* head) {
-
- SinglyLinkedListNode *temp=head;
+SinglyLinkedListNode* insertNodeAtTail(SinglyLinkedListNode* head, int data) {
+SinglyLinkedListNode *newNode=(SinglyLinkedListNode*)malloc(sizeof(SinglyLinkedListNode));
+newNode->data=data;
+newNode->next=NULL;
+SinglyLinkedListNode *temp=head;
 if(head==NULL)
 {
-    return;
+    head=newNode;
+    return head;
 }
-while(temp!=NULL)
+while(temp->next!=NULL)
 {
-    cout<<temp->data<<endl;
     temp=temp->next;
 }
+temp->next=newNode;
+return head;
 }
 
 
