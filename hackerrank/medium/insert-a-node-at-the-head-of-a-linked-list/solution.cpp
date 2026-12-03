@@ -1,6 +1,6 @@
 
 
-// Complete the insertNodeAtTail function below.
+// Complete the insertNodeAtHead function below.
 
 /*
  * For your reference:
@@ -11,21 +11,10 @@
  * };
  *
  */
-SinglyLinkedListNode* insertNodeAtTail(SinglyLinkedListNode* head, int data) {
-SinglyLinkedListNode *newNode=(SinglyLinkedListNode*)malloc(sizeof(SinglyLinkedListNode));
-newNode->data=data;
-newNode->next=NULL;
-SinglyLinkedListNode *temp=head;
-if(head==NULL)
-{
-    head=newNode;
-    return head;
-}
-while(temp->next!=NULL)
-{
-    temp=temp->next;
-}
-temp->next=newNode;
-return head;
+SinglyLinkedListNode* insertNodeAtHead(SinglyLinkedListNode* llist, int data) {
+
+SinglyLinkedListNode *newNode=new SinglyLinkedListNode(data);
+newNode->next=llist;
+return newNode;
 }
 
