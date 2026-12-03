@@ -1,4 +1,4 @@
-# Insert a Node at the Tail of a Linked List
+# Insert a node at the head of a linked list
 
 ![Difficulty](https://img.shields.io/badge/Difficulty-Medium-yellow)
 
@@ -34,12 +34,12 @@ The next $n$ lines contain an integer each, the elements to be inserted, one per
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-03T21:15:27.785Z  
+**Submitted:** 2026-12-03T21:23:05.468Z  
 
 ```cpp
 
 
-// Complete the insertNodeAtTail function below.
+// Complete the insertNodeAtHead function below.
 
 /*
  * For your reference:
@@ -50,22 +50,11 @@ The next $n$ lines contain an integer each, the elements to be inserted, one per
  * };
  *
  */
-SinglyLinkedListNode* insertNodeAtTail(SinglyLinkedListNode* head, int data) {
-SinglyLinkedListNode *newNode=(SinglyLinkedListNode*)malloc(sizeof(SinglyLinkedListNode));
-newNode->data=data;
-newNode->next=NULL;
-SinglyLinkedListNode *temp=head;
-if(head==NULL)
-{
-    head=newNode;
-    return head;
-}
-while(temp->next!=NULL)
-{
-    temp=temp->next;
-}
-temp->next=newNode;
-return head;
+SinglyLinkedListNode* insertNodeAtHead(SinglyLinkedListNode* llist, int data) {
+
+SinglyLinkedListNode *newNode=new SinglyLinkedListNode(data);
+newNode->next=llist;
+return newNode;
 }
 
 
